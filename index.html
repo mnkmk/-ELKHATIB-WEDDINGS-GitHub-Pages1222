@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>E L K H A T I B . ＷＥＤＤＩＮＧ⁠ S</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Montserrat, Cairo & Playfair Display (for Logo only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600&family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Define logo fallback handler in <head> so it is always available before <img> renders
+    window.handleLogoFallback = function(imgElement) {
+      try {
+        if (imgElement) {
+          imgElement.style.display = 'none';
+        }
+        var fallback = document.getElementById('logoFallback');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      } catch (err) {
+        console.error('Logo fallback error:', err);
+      }
+    };
+  </script>
+
+  <style>
+    /* Champagne silk & antique gold design tokens */
+    :root {
+      --bg-ivory: #FBF8F3;
+      --bg-champagne: #EAE0D2;
+      --gold-antique: #9E865A;
+      --ink-black: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E5DDD0;
+      color: var(--ink-black);
+    }
+
+    /* New classic engraved serif font for WELCOME TO (leaving the logo font untouched) */
+    .font-serif-luxury {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    /* Luxury champagne/ivory silk waves & soft bokeh poster background */
+    .silk-poster {
+      position: relative;
+      background:
+        /* Soft glowing warm bokeh light orbs */
+        radial-gradient(circle at 86% 24%, rgba(255, 253, 249, 0.85) 0%, rgba(255, 253, 249, 0) 14%),
+        radial-gradient(circle at 12% 38%, rgba(255, 252, 246, 0.75) 0%, rgba(255, 252, 246, 0) 16%),
+        radial-gradient(circle at 82% 84%, rgba(255, 251, 244, 0.72) 0%, rgba(255, 251, 244, 0) 18%),
+        radial-gradient(circle at 18% 92%, rgba(255, 253, 248, 0.75) 0%, rgba(255, 253, 248, 0) 15%),
+        /* Diagonal satin silk folds & highlights */
+        linear-gradient(
+          132deg,
+          #FBF8F3 0%,
+          #F5EDE0 20%,
+          #FFFFFF 34%,
+          #EAE0D2 50%,
+          #F8F2E8 66%,
+          #E4D7C5 82%,
+          #F6EFE5 100%
+        );
+      box-shadow:
+        0 24px 60px -12px rgba(74, 60, 40, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+    }
+
+    /* Additional subtle silk wave sheen overlay */
+    .silk-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 35% at 70% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 80% 30% at 25% 68%, rgba(226, 212, 192, 0.45) 0%, rgba(226, 212, 192, 0) 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Untouched original logo blended cleanly onto the champagne silk background */
+    .original-logo {
+      mix-blend-mode: multiply;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    /* Frosted ivory/champagne glassmorphic card matching reference image */
+    .champagne-card {
+      background: linear-gradient(
+        145deg,
+        rgba(253, 250, 245, 0.78) 0%,
+        rgba(248, 242, 232, 0.68) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 8px 22px -6px rgba(120, 102, 74, 0.14),
+        0 2px 5px -1px rgba(120, 102, 74, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .champagne-card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 253, 249, 0.88) 0%,
+        rgba(251, 246, 238, 0.78) 100%
+      );
+      box-shadow:
+        0 12px 26px -6px rgba(120, 102, 74, 0.2),
+        0 4px 8px -2px rgba(120, 102, 74, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .champagne-card:active {
+      transform: scale(0.98);
+    }
+
+    /* White/ivory rounded pill button inside each card */
+    .pill-cta {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F3EC 100%);
+      border: 1px solid rgba(226, 217, 203, 0.7);
+      border-radius: 9999px;
+      box-shadow:
+        0 2px 6px rgba(110, 93, 66, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      color: var(--ink-black);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .champagne-card:hover .pill-cta {
+      background: #FFFFFF;
+      box-shadow:
+        0 4px 10px rgba(110, 93, 66, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Subtle entrance animation */
+    @keyframes gentleFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-1 { animation: gentleFade 0.6s ease-out forwards; }
+    .fade-in-2 { opacity: 0; animation: gentleFade 0.65s ease-out 0.1s forwards; }
+    .fade-in-3 { opacity: 0; animation: gentleFade 0.7s ease-out 0.2s forwards; }
+  </style>
+</head>
+<body class="flex items-center justify-center w-full min-h-[100dvh] p-0 sm:p-4 select-none">
+
+  <!-- Single-Screen Luxury Poster Container -->
+  <main
+    class="silk-poster w-full max-w-[430px] min-h-[100dvh] sm:min-h-[820px] sm:max-h-[880px] sm:rounded-[32px] flex flex-col justify-between items-center px-5 pt-8 pb-5 sm:pt-10 sm:pb-6 overflow-hidden"
+    aria-label="ELKHATIB WEDDINGS Official Poster"
+  >
+
+    <!-- 1. TOP HEADER (Large "WELCOME TO" in the new Cinzel font + Antique Gold Diamond Divider) -->
+    <header class="fade-in-1 relative z-10 w-full flex flex-col items-center text-center pt-1">
+      <h1
+        class="font-serif-luxury font-semibold uppercase tracking-[0.22em] text-[22px] xs:text-[24px] sm:text-[26px] leading-snug"
+        style="color: #9E865A;"
+      >
+        WELCOME TO
+      </h1>
+      <!-- Subtle antique gold diamond divider -->
+      <div class="flex items-center justify-center gap-2 mt-2.5 w-40 opacity-85">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#9E865A]"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-[#9E865A]"></span>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#9E865A]"></span>
+      </div>
+    </header>
+
+    <!-- 2. CENTER-LOWER LOGO SECTION + CAPTION ABOVE INSTAGRAM -->
+    <section class="fade-in-2 relative z-10 w-full flex flex-col items-center justify-center mt-5 mb-1 px-1">
+      <!-- Image element if 22.jpg is present in the same folder -->
+      <img
+        id="brandLogo"
+        src="22.jpg"
+        alt="ElkhatiB WeddingS"
+        class="original-logo w-full max-w-[320px] sm:max-w-[340px] h-auto max-h-[19dvh] hidden"
+        onload="this.classList.remove('hidden'); document.getElementById('embeddedLogoSvg').classList.add('hidden');"
+      />
+
+      <!-- Embedded High-Precision Vector Graphic of your exact uploaded logo (22.jpg) - Font untouched -->
+      <div id="embeddedLogoSvg" class="w-full max-w-[320px] sm:max-w-[340px] flex items-center justify-center py-0.5">
+        <svg viewBox="0 0 800 320" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ElkhatiB WeddingS">
+          <!-- Calligraphic Signature "ElkhatiB" matching 22.jpg -->
+          <path d="M168 62 C135 55, 102 72, 106 98 C110 120, 145 126, 162 122 C130 128, 92 152, 96 184 C100 212, 148 214, 186 190 C216 171, 245 110, 254 78 C258 64, 248 62, 240 76 C224 106, 206 168, 212 192 C216 205, 232 195, 248 174 C264 152, 286 105, 294 84 C298 73, 290 72, 284 84 C272 110, 260 162, 264 188 C267 200, 278 186, 292 168 C302 156, 312 156, 314 168 C316 180, 326 184, 342 172 C360 158, 384 108, 392 80 C396 66, 388 65, 382 78 C370 106, 358 164, 364 190 C368 202, 380 186, 394 168 C406 154, 418 156, 420 172 C422 186, 436 188, 454 174 C472 160, 484 148, 480 142 C474 136, 456 146, 454 166 C452 184, 470 190, 492 176 C512 163, 526 145, 530 136 C526 156, 524 176, 530 184 C536 190, 554 176, 574 150" stroke="#111111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Crossbar on 't' -->
+          <path d="M446 116 C485 112, 535 109, 578 108" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Dot on 'i' -->
+          <circle cx="534" cy="116" r="3.2" fill="#111111"/>
+          <!-- Flourish Capital 'B' -->
+          <path d="M626 68 C618 112, 608 162, 602 198 M588 104 C612 72, 668 62, 678 88 C686 108, 652 128, 616 134 C664 130, 718 152, 708 192 C698 228, 634 238, 594 212 C572 198, 576 174, 604 168" stroke="#111111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Subtitle "W e d d i n g S" matching 22.jpg -->
+          <text x="415" y="232" text-anchor="middle" fill="#111111" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="500" letter-spacing="11">WeddingS</text>
+        </svg>
+      </div>
+
+      <!-- Classic Sharp Caption placed directly below the logo & above Instagram (Arabic on top, English below) -->
+      <div class="mt-2.5 flex flex-col items-center justify-center text-center">
+        <p
+          dir="rtl"
+          lang="ar"
+          class="text-[11.5px] sm:text-[12.5px] font-semibold text-[#2b2927]"
+          style="font-family: 'Cairo', sans-serif;"
+        >
+          الذكريات لا تبهت حين تُلتقط كما يجب.
+        </p>
+        <p class="mt-0.5 text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.09em] text-[#4a443e]">
+          Memories don't fade when captured right.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CARD GRID (Positioned lower at the bottom of the poster) -->
+    <nav
+      class="fade-in-3 relative z-10 w-full flex flex-col gap-3 sm:gap-3.5 mt-2 pb-1"
+      aria-label="Social Media and WhatsApp Links"
+    >
+      <!-- ROW 1: Full-Width Instagram Card -->
+      <a
+        href="https://www.instagram.com/elkhatib_weddings?evlk=OWoxMDdmbzVvcG1u&utm_source=qr"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="champagne-card w-full py-4 px-5 flex flex-col items-center justify-center text-center"
+      >
+        <!-- Clean Black Outline Instagram Icon -->
+        <svg class="w-7 h-7 text-[#111111] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="text-[14px] sm:text-[15px] font-bold tracking-[0.04em] text-[#111111] uppercase">
+          INSTAGRAM
+        </span>
+        <span class="pill-cta mt-2.5 px-5 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.06em] uppercase inline-flex items-center gap-1">
+          TAP TO VISIT <span class="text-[11px] leading-none">&rsaquo;</span>
+        </span>
+      </a>
+
+      <!-- ROW 2: 2 Columns Side-by-Side (WHATSAPP 1 & WHATSAPP 2) -->
+      <div class="w-full grid grid-cols-2 gap-3 sm:gap-3.5">
+        <!-- Left Card: WHATSAPP 1 -->
+        <a
+          href="https://wa.me/201227376274"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="champagne-card py-4 px-3 flex flex-col items-center justify-between text-center min-h-[138px]"
+        >
+          <div class="flex flex-col items-center">
+            <!-- Clean Black Outline WhatsApp Icon -->
+            <svg class="w-7 h-7 text-[#111111] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+            </svg>
+            <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.03em] text-[#111111] uppercase">
+              WHATSAPP 1
+            </span>
+          </div>
+          <span class="pill-cta mt-3 px-5 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.06em] uppercase">
+            CONNECT
+          </span>
+        </a>
+
+        <!-- Right Card: WHATSAPP 2 -->
+        <a
+          href="https://wa.me/201557277293"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="champagne-card py-4 px-3 flex flex-col items-center justify-between text-center min-h-[138px]"
+        >
+          <div class="flex flex-col items-center">
+            <!-- Clean Black Outline WhatsApp Icon -->
+            <svg class="w-7 h-7 text-[#111111] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+            </svg>
+            <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.03em] text-[#111111] uppercase">
+              WHATSAPP 2
+            </span>
+            <span class="text-[10.5px] sm:text-[11px] font-medium text-[#2b2927] mt-0.5 leading-tight">
+              Booking &amp; Details
+            </span>
+          </div>
+          <span class="pill-cta mt-2.5 px-5 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.06em] uppercase">
+            CONNECT
+          </span>
+        </a>
+      </div>
+
+      <!-- ROW 3: 2 Columns Side-by-Side (FACEBOOK & TIKTOK) -->
+      <div class="w-full grid grid-cols-2 gap-3 sm:gap-3.5">
+        <!-- Left Card: FACEBOOK -->
+        <a
+          href="https://www.facebook.com/share/1E8iedqxBn/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="champagne-card py-4 px-3 flex flex-col items-center justify-between text-center min-h-[138px]"
+        >
+          <div class="flex flex-col items-center">
+            <!-- Clean Black Outline Circle Facebook Icon -->
+            <svg class="w-7 h-7 text-[#111111] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M14.5 8h-1.8a1.7 1.7 0 0 0-1.7 1.7V12H9.5v2.3H11v4.7h2.4v-4.7h1.8l.4-2.3h-2.2V9.9a.5.5 0 0 1 .5-.5h1.6V8z" />
+            </svg>
+            <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.03em] text-[#111111] uppercase">
+              FACEBOOK
+            </span>
+            <span class="text-[10.5px] sm:text-[11px] font-medium text-[#2b2927] mt-0.5 leading-tight">
+              Official Page
+            </span>
+          </div>
+          <span class="pill-cta mt-2.5 px-6 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.06em] uppercase">
+            VISIT
+          </span>
+        </a>
+
+        <!-- Right Card: TIKTOK -->
+        <a
+          href="https://www.tiktok.com/@elkhatib_wedding?_r=1&_t=ZS-9C44z3BA17G"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="champagne-card py-4 px-3 flex flex-col items-center justify-between text-center min-h-[138px]"
+        >
+          <div class="flex flex-col items-center">
+            <!-- Clean Black Outline TikTok Icon -->
+            <svg class="w-7 h-7 text-[#111111] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+            </svg>
+            <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.03em] text-[#111111] uppercase">
+              TIKTOK
+            </span>
+            <span class="text-[10.5px] sm:text-[11px] font-medium text-[#2b2927] mt-0.5 leading-tight">
+              Videos &amp; Reels
+            </span>
+          </div>
+          <span class="pill-cta mt-2.5 px-6 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.06em] uppercase">
+            VISIT
+          </span>
+        </a>
+      </div>ش
+    </nav>
+
+    <!-- 4. BOTTOM FOOTER THANK YOU NOTE (English #3 + Arabic translation) -->
+    <footer class="fade-in-3 relative z-10 w-full flex flex-col items-center justify-center text-center pt-2 pb-0.5">
+      <p class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.06em] text-[#5c4e38]">
+        Thank you for trusting us with your memories.
+      </p>
+      <p
+        dir="rtl"
+        lang="ar"
+        class="mt-0.5 text-[11px] sm:text-[11.5px] font-semibold text-[#7a6749]"
+        style="font-family: 'Cairo', sans-serif;"
+      >
+        شكراً لثقتكم بنا في توثيق ذكرياتكم.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
